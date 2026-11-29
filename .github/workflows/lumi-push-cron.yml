@@ -1,0 +1,18 @@
+name: Lumi 到点提醒检查
+
+# 每隔 30 分钟检查一次：谁很久没来，就给他发推送
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch: {}   # 也可以在 Actions 页面手动点一下测试
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 调用推送检查接口
+        run: |
+          echo "请求 /api/push?action=tick"
+          curl -sS -X POST "https://lumihhh.pages.dev/api/push?action=tick" \
+            -H "Content-Type: application/json" \
+            --max-time 60 -w "\nHTTP=%{http_code}\n"
